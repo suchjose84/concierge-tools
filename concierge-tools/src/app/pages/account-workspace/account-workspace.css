@@ -2264,3 +2264,17 @@ input:focus-visible {
     gap: 12px;
   }
 }
+
+.start-confirmation-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.button-start-confirm {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.button-start-confirm:hover {
+  background: #1d4ed8;
+}

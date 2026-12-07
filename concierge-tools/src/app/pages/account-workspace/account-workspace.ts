@@ -106,6 +106,7 @@ export class AccountWorkspaceComponent implements OnInit, OnDestroy {
   private accumulatedElapsedSeconds = 0;
 
   showDiscardConfirmation = signal(false);
+  showStartActivityConfirmation = signal(false);
   private discardResolver: ((confirmed: boolean) => void) | null = null;
 
   // --------------------------------------------------
@@ -149,6 +150,11 @@ export class AccountWorkspaceComponent implements OnInit, OnDestroy {
         );
 
         this.syncActivityCases();
+
+        // Ask whether to start tracking when the workspace opens.
+        if (this.activityCases().length > 0) {
+          this.showStartActivityConfirmation.set(true);
+        }
       } else {
         this.errorMessage.set(
           'Account not found or no longer active.'
@@ -372,6 +378,15 @@ export class AccountWorkspaceComponent implements OnInit, OnDestroy {
     }
 
     this.startTimerInterval();
+  }
+
+  confirmStartActivity(): void {
+    this.showStartActivityConfirmation.set(false);
+    this.startActivity();
+  }
+
+  cancelStartActivity(): void {
+    this.showStartActivityConfirmation.set(false);
   }
 
   private startTimerInterval(): void {

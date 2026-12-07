@@ -873,6 +873,45 @@
 
   }
 
+  @if (showStartActivityConfirmation()) {
+  <div class="confirmation-backdrop">
+    <div
+      class="confirmation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="start-activity-title"
+    >
+      <div class="confirmation-icon start-confirmation-icon">
+        ▶
+      </div>
+
+      <h2 id="start-activity-title">Start an Activity?</h2>
+
+      <p>
+        Would you like to start tracking your activity for this account now?
+      </p>
+
+      <div class="confirmation-actions">
+        <button
+          type="button"
+          class="button-keep-working"
+          (click)="cancelStartActivity()"
+        >
+          No, Not Now
+        </button>
+
+        <button
+          type="button"
+          class="button-start-confirm"
+          (click)="confirmStartActivity()"
+        >
+          Yes, Start Activity
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
   @if (showDiscardConfirmation()) {
     <div class="confirmation-backdrop">
       <div
